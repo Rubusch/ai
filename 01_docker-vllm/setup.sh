@@ -5,7 +5,7 @@
 
 MODEL="${1:-Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8}"
 TOOL_PARSER="${2:-qwen3_coder}"
-MAX_CTX="${3:-32768}"
+MAX_CTX="${3:-24576}"
 
 # Automatically derive a clean short name from the repo ID (e.g. "Qwen3-Coder-30B-A3B-Instruct-FP8")
 SERVED_NAME="${MODEL##*/}"
@@ -27,13 +27,13 @@ docker run -d \
   -p 8000:8000 \
   -v "${HF_CACHE_DIR}:/root/.cache/huggingface" \
   -e HF_TOKEN="${HF_TOKEN}" \
-  -e NCCL_P2P_DISABLE=0 \
+  -e NCCL_P2P_DISABLE=1 \
   vllm-local \
   "${MODEL}" \
   --served-model-name "${SERVED_NAME}" \
   --tensor-parallel-size 2 \
   --max-model-len "${MAX_CTX}" \
-  --gpu-memory-utilization 0.90 \
+  --gpu-memory-utilization 0.95 \
   --kv-cache-dtype fp8 \
   --enable-auto-tool-choice \
   --tool-call-parser "${TOOL_PARSER}"
