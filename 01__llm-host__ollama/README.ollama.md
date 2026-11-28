@@ -134,7 +134,6 @@ Possibilities of focussing a LLM on a particular task and context are:
   - Retrieval-Augmented Generation (RAG)
 
 ### Modelfile: specific for a particular LLM
-
 Find the Modelfile (similar syntax for other LLMs). Here is an example for qwen3-coder-next:latest
 ```
 $ docker run -d --name ollama --network ollama-net --gpus all --shm-size=32g \
@@ -159,4 +158,3 @@ $ docker exec -it ollama ollama create qwen3-coder-32k -f /root/Modelfile
     writing manifest 
     success 
 ```
-
