@@ -1,7 +1,5 @@
 # vLLM
 
-## Setup Architectur
-
 • Shared Hugging Face Cache (/srv/models/huggingface): Instead of trapping
 weights inside a Docker-managed named volume, we mount a host directory. Later,
 when we set up Strata or KTransformers, they can read the exact same downloaded
@@ -26,7 +24,7 @@ $ sudo mkdir -p /srv/models/huggingface
 $ sudo chown -R "$(id -u):$(id -g)" /srv/models
 ```
 
-run
+## Setup
 ```
 $ ./setup.sh
 ```
@@ -36,7 +34,7 @@ or
 $ ./setup.sh Qwen/Qwen3.8-27B-AWQ hermes 32768
 ```
 
-## Start / Stop
+## Usage
 start
 ```
 $ docker start vllm
@@ -45,6 +43,14 @@ $ docker start vllm
 stop
 ```
 $ docker stop vllm
+```
+
+## Update
+Change `./setup.sh`, then
+```
+$ docker stop vllm
+$ docker rm vllm
+$ ./setup.sh
 ```
 
 ## Logs

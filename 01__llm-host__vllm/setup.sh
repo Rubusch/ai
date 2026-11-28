@@ -10,7 +10,7 @@ MAX_CTX="${3:-24576}"
 # Automatically derive a clean short name from the repo ID (e.g. "Qwen3-Coder-30B-A3B-Instruct-FP8")
 SERVED_NAME="${MODEL##*/}"
 
-HF_CACHE_DIR="/srv/models/huggingface"
+HF_CACHE_DIR="/data/disk_20T/ai_models/huggingface"
 mkdir -p "${HF_CACHE_DIR}"
 
 HF_TOKEN="${HF_TOKEN:-}"
