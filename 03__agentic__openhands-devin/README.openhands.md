@@ -19,7 +19,12 @@ $ docker start openhands
 
 stop
 ```
-$ docker stop openhands
+$ docker stop openhands $(docker ps -q --filter "name=oh-agent-server") 2>/dev/null || true
+```
+
+verify
+```
+$ docker ps --filter "name=openhands" --filter "name=oh-agent-server"
 ```
 
 ## Config
