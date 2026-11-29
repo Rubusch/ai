@@ -46,6 +46,10 @@ case "${MODE}" in
     ;;
 esac
 
+## stop and remove previous container cleanly so restarts never fail on name conflict
+docker stop "${CONTAINER_NAME}" 2>/dev/null || true
+docker rm "${CONTAINER_NAME}" 2>/dev/null || true
+
 ## assure network is around
 docker network create ollama-net 2>/dev/null || true
 
@@ -55,7 +59,7 @@ docker run -d \
   -p 3000:8080 \
   -v "${DATA_DIR}:/app/backend/data" \
   -e WEBUI_AUTH=True \
-  -e ENABLE_PERSISTENT_CONFIG=false \
+  -e ENABLE_PERSISTENT_CONFIG=true \
   -e ENABLE_OLLAMA_API="${ENABLE_OLLAMA}" \
   -e OLLAMA_BASE_URL="http://ollama:11434" \
   -e ENABLE_OPENAI_API="${ENABLE_OPENAI}" \

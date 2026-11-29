@@ -5,18 +5,18 @@ ENV PYTHONUNBUFFERED=1
 
 ## Install ffmpeg so pydub / audio features work without warnings
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends ffmpeg && \
+    apt-get install -y --no-install-recommends ffmpeg curl && \
     rm -rf /var/lib/apt/lists/*
 
-## Always prioritize container ENV variables over saved DB connection settings
-ENV ENABLE_PERSISTENT_CONFIG=false
+## Persist Admin Panel & model settings saved in /app/backend/data/webui.db across restarts
+ENV ENABLE_PERSISTENT_CONFIG=true
 
 ## Default backends on the shared Docker bridge network (ollama-net)
 ENV ENABLE_OLLAMA_API=true
 ENV OLLAMA_BASE_URL=http://ollama:11434
 
 ENV ENABLE_OPENAI_API=true
-ENV OPENAI_API_BASE_URLS="http://vllm:8000/v1;http://strata:8001/v1"
+ENV OPENAI_API_BASE_URLS="http://vllm:8000/v1;http://strata:8080/v1;http://ktransformers:8000/v1"
 
 ## Deactivate anonymous telemetry
 ENV SCARF_ANALYTICS=false
