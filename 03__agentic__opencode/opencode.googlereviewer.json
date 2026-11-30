@@ -1,0 +1,75 @@
+{
+  "$schema": "https://opencode.ai",
+  "disabled_providers": ["opencode"],
+  "model": "strata/Qwen3.8-Flash-Next",
+  "provider": {
+    "strata": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Local Strata (:8001)",
+      "options": {
+        "baseURL": "http://localhost:8001/v1",
+        "apiKey": "not-needed-local-strata-key"
+      },
+      "models": {
+        "Qwen3.8-Flash-Next": {
+          "name": "Qwen3.8-Flash-Next 125B (Strata)"
+        }
+      }
+    },
+    "vllm": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Local vLLM (:8000)",
+      "options": {
+        "baseURL": "http://localhost:8000/v1",
+        "apiKey": "not-needed"
+      },
+      "models": {
+        "Qwen3-Coder-30B-A3B-Instruct-FP8": {
+          "name": "Qwen3-Coder-30B-A3B FP8 (vLLM)"
+        }
+      }
+    },
+    "ktransformers": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Local KTransformers (:8002)",
+      "options": {
+        "baseURL": "http://localhost:8002/v1",
+        "apiKey": "not-needed"
+      },
+      "models": {
+        "Qwen3-Coder-Next-FP8": {
+          "name": "Qwen3-Coder-Next 80B FP8 (KTransformers)"
+        }
+      }
+    },
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Local Ollama (:11434)",
+      "options": {
+        "baseURL": "http://localhost:11434/v1",
+        "apiKey": "not-needed"
+      },
+      "models": {
+        "qwen3-coder:30b": {
+          "name": "Qwen3-Coder 30B (Ollama)"
+        },
+        "huihui_ai/Qwen3.8-abliterated:latest": {
+          "name": "Qwen3.8-Abliterated 27B (Ollama)"
+        }
+      }
+    },
+    "google": {
+      "options": {
+        "apiKey": "{env:GOOGLE_GENERATIVE_AI_API_KEY}"
+      }
+    }
+  },
+  "agent": {
+    "reviewer": {
+      "description": "Opt-in second opinion via Gemini 4 Hydrogen for tricky diffs (never send proprietary hardware files)",
+      "mode": "subagent",
+      "model": "google/gemini-4-hydrogen",
+      "prompt": "Review the provided code diff or algorithm for subtle bugs, race conditions, and edge cases. Be concise and list only concrete defects."
+    }
+  }
+}

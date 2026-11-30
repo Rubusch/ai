@@ -41,3 +41,27 @@ Uninstall
 $ rm -rf "${HOME}/.opencode" "${HOME}/.local/bin/opencode" "${HOME}/.config/opencode" "${HOME}/.local/share/opencode" "/data/disk_20T/ai_agents/opencode"
 ```
 
+## Misc
+### Verify adjusted JSON file
+```
+$ python3 -m json.tool ~/ai/03__agentic__opencode/opencode.json > /dev/null && echo "Valid JSON!"
+```
+
+### Reviewer Sub-Agent (here Google Gemini 4 Hydrogen, which is free)
+- This setup then is not pure local anymore!
+- You need to have a valid access key, to use the referring API, e.g. here google
+
+How to invoke `@reviewer` inside OpenCode?
+1. Export your API key in your shell first:
+```
+$ export GOOGLE_GENERATIVE_AI_API_KEY="AIza..."
+```
+
+2. Inside OpenCode's prompt box, type `@reviewer` followed by what you want inspected - for example:
+```
+    @reviewer Check the git diff of Yocto/LabConfigGen.py for subtle edge cases or false positives.
+```
+
+3. OpenCode spawns the reviewer subagent on `google/gemini-4-hydrogen`, runs the review in an isolated context,
+and returns its findings to your main Strata session (press `Ctrl+X` then `Left/Right` or `Leader+Right` if you
+want to inspect the subagent's session directly).
