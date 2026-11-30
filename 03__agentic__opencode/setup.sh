@@ -1,16 +1,25 @@
 #!/bin/sh -e
+## Usage:
+## $./setup.sh [AGENT_BASE_DIR]
+## Or:
+## $ AGENT_BASE=/custom/path ./setup.sh
+## Default fallback: /data/disk_20T/ai_agents/opencode
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-AGENT_BASE="/data/disk_20T/ai_agents/opencode"
+DEFAULT_AGENT_BASE="/data/disk_20T/ai_agents/opencode"
+AGENT_BASE="${1:-${AGENT_BASE:-${DEFAULT_AGENT_BASE}}}"
+
+echo "Installing OpenCode using AGENT_BASE=${AGENT_BASE}"
+
 BIN_DIR="${AGENT_BASE}/bin"
 CONFIG_DIR="${AGENT_BASE}/config/opencode"
 
 mkdir -p "${BIN_DIR}" "${CONFIG_DIR}/skills" "${HOME}/.local/bin"
 
-## Install opencode binary and move it onto /data/disk_20T/ai_agents/opencode/bin
+## Install opencode binary and move it into ${BIN_DIR}/opencode-bin
 if [ ! -x "${BIN_DIR}/opencode-bin" ]; then
   if [ ! -x "${HOME}/.opencode/bin/opencode" ]; then
-    INSTALL_URL="https://opencode.ai/install"
+    INSTALL_URL="https://opencode.ai/v2/install"
     curl -fsSL "${INSTALL_URL}" | bash -s -- --no-modify-path
   fi
   mv "${HOME}/.opencode/bin/opencode" "${BIN_DIR}/opencode-bin"
@@ -28,11 +37,14 @@ for skill in "${SCRIPT_DIR}"/skills/*.md; do
   [ -f "${skill}" ] && ln -sfn "${skill}" "${CONFIG_DIR}/skills/$(basename "${skill}")"
 done
 
-## Symlink container execution wrappers into /data/disk_20T/ai_agents/opencode/bin
+## Symlink container execution wrappers into ${BIN_DIR}
 for wrapper in "${SCRIPT_DIR}"/bin/*; do
   if [ -f "${wrapper}" ]; then
-    chmod +x "${wrapper}"
-    ln -sfn "${wrapper}" "${BIN_DIR}/$(basename "${wrapper}")"
+    target="${BIN_DIR}/$(basename "${wrapper}")"
+    if [ "${wrapper}" != "${target}" ] && [ ! -e "${target}" ]; then
+      chmod +x "${wrapper}"
+      ln -s "${wrapper}" "${target}"
+    fi
   fi
 done
 
@@ -51,3 +63,4 @@ usage:
 $ export PATH="${HOME}/.local/bin:${PATH}"
 $ opencode --version
 EOF
+echo "READY."

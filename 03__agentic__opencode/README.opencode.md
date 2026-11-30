@@ -30,18 +30,48 @@ Because your Vivado/Yocto toolchain and Labgrid HIL environment already live ins
 
 
 ## Install
+provide a path `./setup.sh <path>`, defaults to my home installation
 ```
-$ ./setup.sh
+$ ./setup.sh <path>
+```
+
+verify installation found the correct model
+```
 $ export PATH="${HOME}/.local/bin:${PATH}"
-$ opencode --version
+$ opencode run "Reply with only the word: CONNECTED"
+
+> build · Qwen3.8-Flash-Next
+CONNECTED
 ```
 
 Uninstall
 ```
-$ rm -rf "${HOME}/.opencode" "${HOME}/.local/bin/opencode" "${HOME}/.config/opencode" "${HOME}/.local/share/opencode" "/data/disk_20T/ai_agents/opencode"
+$ rm -rf "${HOME}/.opencode" "${HOME}/.local/bin/opencode" "${HOME}/.config/opencode" "${HOME}/.local/share/opencode" "<installation dir>"
+```
+
+## Usage
+```
+$ export PATH="${HOME}/.local/bin:${PATH}"
+$ opencode run "Reply with only the word: CONNECTED"
+
+> build · Qwen3.8-Flash-Next
+    CONNECTED
+```
+
+using opencode
+```
+$ cd <source code repo>
+$ opencode
 ```
 
 ## Misc
+### Register a new skill
+Create folder `skills`, inside write the skill as .md file, then update the setup.
+```
+$ cd /opt/opencode
+$ ./setup.sh "$(pwd)"
+```
+
 ### Verify adjusted JSON file
 ```
 $ python3 -m json.tool ~/ai/03__agentic__opencode/opencode.json > /dev/null && echo "Valid JSON!"
