@@ -34,6 +34,10 @@ or
 $ ./setup.sh Qwen/Qwen3.8-27B-AWQ hermes 32768
 ```
 
+follow logs until docker is fully up and llm is loaded
+```
+$ docker logs -f vllm
+```
 ## Usage
 start
 ```

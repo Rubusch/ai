@@ -33,11 +33,11 @@ docker run -d \
   "${MODEL}" \
   --served-model-name "${SERVED_NAME}" \
   --tensor-parallel-size 2 \
+  --disable-custom-all-reduce \
   --max-model-len "${MAX_CTX}" \
   --max-num-batched-tokens 2048 \
   --max-num-seqs 4 \
-  --gpu-memory-utilization 0.88 \
+  --gpu-memory-utilization 0.90 \
   --kv-cache-dtype fp8 \
-  --enforce-eager \
   --enable-auto-tool-choice \
   --tool-call-parser "${TOOL_PARSER}"
