@@ -7,8 +7,8 @@ LightRAG is a Graph-based Retrieval-Augmented Generation (Graph RAG) system that
 | **Open WebUI Built-In RAG** *(Vector RAG)* | **Quick single-document lookups** (e.g., checking a pinout table or single datasheet). | Zero indexing LLM overhead—fast chunk upload for simple one-off lookups. |
 | **OpenCode** *(Direct File / AST / Grep)* | **Active source code repositories & XML/YAML scripts** (like your `enclustra-rdg` repo). | Reads exact, live line numbers and symbols directly on disk without chunking or stale graph indexes. |
 
-What LightRAG Actually Does Under the Hood
-Step 1: Entity & Relationship Extraction (Indexing): When you upload PDFs or manuals, LightRAG uses your local LLM (Strata or vLLM) to extract key entities (e.g., ZynqMP, BOOT.bin, SWUpdate, QSPI, s25fl512s, U-Boot) and the relationships between them (e.g., SWUpdate → updates → BOOT.bin via MTD partition), storing them in a graph alongside standard vector embeddings.
+### What LightRAG Actually Does Under the Hood
+Step 1: Entity & Relationship Extraction (Indexing): When you upload PDFs or manuals, LightRAG uses your local LLM (Strata or vLLM) to extract key entities (e.g., ZynqMP, BOOT.bin, SWUpdate, QSPI, s25fl512s, U-Boot) and the relationships between them, storing them in a graph alongside standard vector embeddings.
 
 Step 2: Dual-Level Retrieval (Querying): When you ask a question, LightRAG queries at two levels simultaneously:
 - Low-level (local): Pinpoints exact entities, register names, or specific hardware specs.
@@ -37,6 +37,7 @@ $ docker stop lightrag
 ```
 
 ## Config
-In Open WebUI http://192.168.123.7:3000, go to Admin Panel → Settings → Connections → OpenAI API → Add Connection:
+In Open WebUI `http://192.168.123.7:3000`
+- go to Admin Panel → Settings → Connections → OpenAI API → Add Connection:
 - URL: `http://lightrag:9621/v1`
 - Key: not-needed
