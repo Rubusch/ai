@@ -99,8 +99,8 @@ Edit Page → Interface
 - Click Function Calling, change to `Native`
 
 ### Web search
-- Start searxng docker container
-- In browser open http://192.168.123.7:3000 and log in as Admin
+- Start `searxng` docker container
+- In browser open `http://192.168.123.7:3000` and log in as Admin
 - Click your profile icon (bottom-left) → Admin Panel → Settings → Web Search.
 - Turn Enable Web Search ON.
 - Set Web Search Engine to `searxng`
@@ -126,3 +126,19 @@ How to use it (Workspace → Knowledge):
   (Top K under Admin Panel → Settings → Documents) and grounds Qwen3.8-Flash-Next strictly in your
   reference manuals with zero cloud upload.
 - Set Chunk Size to 1000–1500 and Chunk Overlap to 200 so code snippets
+
+### Graph RAG
+- Start `lightrag` docker container
+- In browser open `http://192.168.123.7:3000` and log in as Admin
+- Go to Admin Panel → Settings → Connections → Ollama API → + (Add Connection)
+Enter:
+- url: `http://localhost:9621`
+- Connection Type: External
+- Auth: `None`
+- API Type: Chat Completions
+- Model IDs: Leave empty so Open WebUI auto-discovers lightrag:hybrid, lightrag:local, lightrag:global, and lightrag:naive.
+
+IMPORTANT: In any Open WebUI chat, select `lightrag:hybrid` from the model dropdown
+- Select `lightrag:latest` only when querying your uploaded PDFs, datasheets, and manuals.
+- Select `qwen3.8-flash-next-unsloth-ud-iq4_xs` when you want Web Search, coding, or general reasoning.
+
