@@ -9,11 +9,13 @@ First usage:
 ```
 $ docker build -t ollama-local .
 $ docker network create --driver bridge --subnet 172.20.0.0/16 ollama-net
-
+```
+## Setup
+```
 $ ./setup.sh
 ```
 
-verify
+follow logs until docker is fully up and llm is loaded
 ```
 $ docker logs -f ollama
 ```
