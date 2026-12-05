@@ -1,0 +1,54 @@
+defaults:
+  interval: 6h
+  concurrency: 4
+  filter:
+    max-size: 50mb
+
+sources:
+  - name: openwebui-docs
+    source: /repos/openwebui-docs/docs
+    kb-id: <paste-openwebui-docs-kb-uuid>
+    filter:
+      include:
+        - "**/*.md"
+        - "**/*.mdx"
+
+  - name: opencode-docs
+    source: /repos/opencode/services/site/src/docs/content
+    kb-id: <paste-opencode-docs-kb-uuid>
+    filter:
+      include:
+        - "**/*.md"
+        - "**/*.mdx"
+      exclude:
+        - "ar/**"
+        - "bs/**"
+        - "da/**"
+        - "de/**"
+        - "es/**"
+        - "fr/**"
+        - "it/**"
+        - "ja/**"
+        - "ko/**"
+        - "nb/**"
+        - "nl/**"
+        - "pl/**"
+        - "pt/**"
+        - "pt-br/**"
+        - "ru/**"
+        - "th/**"
+        - "tr/**"
+        - "uk/**"
+        - "vi/**"
+        - "zh/**"
+        - "zh-cn/**"
+        - "zh-tw/**"
+
+
+  - name: local-notes
+    source: /sources
+    kb-id: <paste-local-notes-kb-uuid>
+    filter:
+      exclude:
+        - "**/.git/**"
+        - "**/.DS_Store"
