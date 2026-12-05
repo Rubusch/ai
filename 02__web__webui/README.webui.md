@@ -142,3 +142,6 @@ IMPORTANT: In any Open WebUI chat, select `lightrag:hybrid` from the model dropd
 - Select `lightrag:latest` only when querying your uploaded PDFs, datasheets, and manuals.
 - Select `qwen3.8-flash-next-unsloth-ud-iq4_xs` when you want Web Search, coding, or general reasoning.
 
+### knowledge
+- change: admin -> settings -> documents -> top k: from 40 to 5
+- change: admin -> settings -> documents -> chunk size: from 1024 to 512
