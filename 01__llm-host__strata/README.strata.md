@@ -37,7 +37,7 @@ $ ./setup.sh UD-IQ4_XS unsloth
 
 or, a even higher 4bit quantization
 ```
-$ ./setup.sh UD-Q4_K_XL unsloth
+$ ./setup.sh UD-Q4_K_XL unsloth 131072
 ```
 
 follow logs until docker is fully up and llm is loaded
